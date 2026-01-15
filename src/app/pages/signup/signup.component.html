@@ -1,0 +1,106 @@
+
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+	<div class="max-w-md w-full space-y-8">
+		<div>
+			<h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create your account</h2>
+		</div>
+		<form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+			<div class="rounded-md shadow-sm -space-y-px">
+				<div>
+					<label for="firstName" class="sr-only">First Name</label>
+					<input id="firstName" type="text" formControlName="firstName" required
+						class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+						placeholder="First Name">
+					<div *ngIf="submitted && signupForm.controls['firstName'].errors" class="text-red-500 text-xs mt-1">
+						<span *ngIf="signupForm.controls['firstName'].errors['required']">This field is required</span>
+					</div>
+				</div>
+				<div class="mt-4">
+					<label for="lastName" class="sr-only">Last Name</label>
+					<input id="lastName" type="text" formControlName="lastName" required
+						class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+						placeholder="Last Name">
+					<div *ngIf="submitted && signupForm.controls['lastName'].errors" class="text-red-500 text-xs mt-1">
+						<span *ngIf="signupForm.controls['lastName'].errors['required']">This field is required</span>
+					</div>
+				</div>
+				<div class="mt-4">
+					<label for="userName" class="sr-only">Username</label>
+					<input id="userName" type="text" formControlName="userName" required
+						class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+						placeholder="Username">
+					<div *ngIf="submitted && signupForm.controls['userName'].errors" class="text-red-500 text-xs mt-1">
+						<span *ngIf="signupForm.controls['userName'].errors['required']">This field is required</span>
+					</div>
+				</div>
+				<div class="mt-4">
+					<label for="email" class="sr-only">Email address</label>
+					<input id="email" type="email" formControlName="email" required
+						class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+						placeholder="Email address">
+					<div *ngIf="submitted && signupForm.controls['email'].errors" class="text-red-500 text-xs mt-1">
+						<span *ngIf="signupForm.controls['email'].errors['required']">This field is required</span>
+						<span *ngIf="signupForm.controls['email'].errors['email']">Please enter a valid email address</span>
+					</div>
+				</div>
+				<div class="mt-4">
+					<label for="phoneNumber" class="sr-only">Phone Number</label>
+					<input id="phoneNumber" type="text" formControlName="phoneNumber" required
+						class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+						placeholder="Phone Number">
+					<div *ngIf="submitted && signupForm.controls['phoneNumber'].errors" class="text-red-500 text-xs mt-1">
+						<span *ngIf="signupForm.controls['phoneNumber'].errors['required']">This field is required</span>
+						<span *ngIf="signupForm.controls['phoneNumber'].errors['pattern']">Phone number must be at least 10 digits and only numbers</span>
+					</div>
+				</div>
+				<div class="mt-4">
+					<label for="password" class="sr-only">Password</label>
+					<div class="relative">
+						<input id="password" [type]="showPassword ? 'text' : 'password'" formControlName="password" required
+							class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+							placeholder="Password">
+						<button type="button" (click)="togglePasswordVisibility()" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 focus:outline-none" tabindex="-1">
+							<span *ngIf="!showPassword">Show</span>
+							<span *ngIf="showPassword">Hide</span>
+						</button>
+					</div>
+					<div *ngIf="submitted && signupForm.controls['password'].errors" class="text-red-500 text-xs mt-1">
+						<span *ngIf="signupForm.controls['password'].errors['required']">This field is required</span>
+						<span *ngIf="signupForm.controls['password'].errors['minlength']">Password must be at least 8 characters</span>
+						<br *ngIf="signupForm.controls['password'].errors['minlength'] && signupForm.controls['password'].errors['pattern']">
+						<span *ngIf="signupForm.controls['password'].errors['pattern']">Password must contain both letters and numbers</span>
+					</div>
+				</div>
+				<div class="mt-4">
+					<label for="confirmPassword" class="sr-only">Confirm Password</label>
+					<div class="relative">
+						<input id="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" required
+							class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+							placeholder="Confirm Password">
+						<button type="button" (click)="toggleConfirmPasswordVisibility()" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 focus:outline-none" tabindex="-1">
+							<span *ngIf="!showConfirmPassword">Show</span>
+							<span *ngIf="showConfirmPassword">Hide</span>
+						</button>
+					</div>
+					<div *ngIf="submitted && signupForm.controls['confirmPassword'].errors" class="text-red-500 text-xs mt-1">
+						<span *ngIf="signupForm.controls['confirmPassword'].errors['required']">This field is required</span>
+						<span *ngIf="signupForm.controls['confirmPassword'].errors['mustMatch']">Passwords do not match</span>
+					</div>
+				</div>
+			</div>
+			<div *ngIf="errorMessage" class="text-red-600 text-sm text-center">{{ errorMessage }}</div>
+			<div *ngIf="successMessage" class="text-green-600 text-sm text-center">{{ successMessage }}</div>
+			<div *ngIf="loading" class="text-center text-gray-500">Loading...</div>
+			<div>
+				<button type="submit"
+					class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+					Sign up
+				</button>
+			</div>
+		</form>
+		<div class="text-center mt-4">
+			<span class="text-gray-600">Already have an account?</span>
+			<a routerLink="/login" class="text-indigo-600 hover:underline ml-1">Sign in</a>
+		</div>
+	</div>
+</div>

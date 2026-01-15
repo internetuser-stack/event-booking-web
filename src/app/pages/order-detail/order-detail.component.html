@@ -1,0 +1,72 @@
+<div class="min-h-screen bg-gray-50">
+  <div class="max-w-2xl mx-auto px-6 py-8">
+    <button (click)="goBack()" class="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-8">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-5 h-5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+      Back to My Bookings
+    </button>
+    <div *ngIf="loading" class="text-center py-8">Loading...</div>
+    <div *ngIf="error" class="text-red-500 text-center py-4">{{ error }}</div>
+    <div *ngIf="booking">
+          <h2 class="text-3xl font-bold mb-2 text-center text-indigo-700">{{ booking.eventTitle }}</h2>
+          <div class="flex justify-center mb-6">
+            <span class="px-4 py-2 rounded-lg font-semibold"
+              [ngClass]="{
+                'bg-yellow-100 text-yellow-800': booking.status === 'PENDING',
+                'bg-green-100 text-green-800': booking.status === 'CONFIRMED' || booking.status === 'PAID',
+                'bg-red-100 text-red-800': booking.status === 'CANCELLED'
+              }">
+              {{ booking.status }}
+            </span>
+          </div>
+          <div class="mb-6 text-center text-gray-600">
+            <div class="mb-1"><span class="font-medium">Order Date:</span> {{ booking.createdAt | date:'fullDate' }} {{ booking.createdAt | date:'shortTime' }}</div>
+            <div *ngIf="booking.paidAt" class="mb-1"><span class="font-medium">Paid At:</span> {{ booking.paidAt | date:'fullDate' }} {{ booking.paidAt | date:'shortTime' }}</div>
+            <div *ngIf="booking.eventDate" class="mb-1"><span class="font-medium">Event Date:</span> {{ booking.eventDate | date:'fullDate' }}</div>
+            <div *ngIf="booking.eventTime" class="mb-1"><span class="font-medium">Event Time:</span> {{ booking.eventTime }}</div>
+            <div *ngIf="booking.location">
+              <span class="font-medium">Location:</span>
+              <span>{{ booking.location.venue || booking.location.address }}</span>
+              <span *ngIf="booking.location.city">, {{ booking.location.city }}</span>
+              <span *ngIf="booking.location.country">, {{ booking.location.country }}</span>
+            </div>
+            <div *ngIf="booking.onlineEvent">
+              <span class="font-medium">Online Platform:</span> {{ booking.onlineEvent.platform }}<br>
+              <span *ngIf="booking.onlineEvent.linkUrl">Link: <a [href]="booking.onlineEvent.linkUrl" target="_blank" class="text-blue-600 underline">{{ booking.onlineEvent.linkUrl }}</a></span>
+            </div>
+            <div *ngIf="booking.qrCode" class="mt-2">
+              <span class="font-medium">QR Code:</span><br>
+              <img [src]="'data:image/png;base64,' + booking.qrCode" alt="QR Code" class="mx-auto mt-2 w-32 h-32" />
+            </div>
+          </div>
+          <div class="mb-6">
+            <div class="font-semibold mb-2 text-lg">Tickets</div>
+            <div *ngFor="let item of booking.items" class="flex items-center justify-between bg-indigo-50 rounded-lg px-4 py-3 mb-2">
+              <div>
+                <div class="font-semibold text-indigo-800">{{ item.ticketName }}</div>
+                <div class="text-gray-500 text-sm">Qty: {{ item.quantity }}</div>
+                <div *ngIf="item.ticketNumber" class="text-gray-500 text-sm">Ticket No: {{ item.ticketNumber }}</div>
+              </div>
+              <div class="text-indigo-600 font-bold">{{ item.subtotal | currency:'IDR' }}</div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-8">
+            <div class="font-bold text-xl">Total</div>
+            <div class="font-bold text-xl text-indigo-700">{{ booking.totalPrice | currency:'IDR' }}</div>
+          </div>
+          <div class="flex justify-center mt-8 gap-4" *ngIf="booking.status === 'PENDING'">
+            <button (click)="cancelBooking()"
+              class="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3 rounded-lg shadow transition"
+              [disabled]="paying || cancelling">
+              <span *ngIf="!cancelling">Cancel Booking</span>
+              <span *ngIf="cancelling">Cancelling...</span>
+            </button>
+            <button (click)="payBooking()"
+              class="bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-3 rounded-lg shadow transition"
+              [disabled]="paying || cancelling">
+              <span *ngIf="!paying">Pay</span>
+              <span *ngIf="paying">Processing...</span>
+            </button>
+          </div>
+    </div>
+  </div>
+</div>

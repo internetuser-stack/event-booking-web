@@ -1,0 +1,9 @@
+.edit-profile-form input {
+  margin-bottom: 1rem;
+}
+.edit-profile-form label {
+  font-weight: 600;
+}
+.edit-profile-form button {
+  margin-top: 1rem;
+}

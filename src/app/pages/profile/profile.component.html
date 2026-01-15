@@ -1,0 +1,59 @@
+<div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-12">
+  <div class="w-full max-w-md px-4">
+    <button class="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-8" routerLink="/events">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-5 h-5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+      Back to Events
+    </button>
+    <div class="bg-white rounded-xl shadow-md p-8">
+      <div *ngIf="loading" class="text-center py-8">Loading profile...</div>
+      <div *ngIf="error" class="text-red-500 text-center py-4">{{ error }}</div>
+      <div *ngIf="user && !loading && !error">
+        <div class="flex flex-col items-center mb-6">
+          <div class="w-24 h-24 rounded-full bg-indigo-100 flex items-center justify-center text-4xl text-indigo-600 mb-4">
+            <span *ngIf="!user.profilePicture">{{ user.fullName ? user.fullName.charAt(0) : '?' }}</span>
+            <img *ngIf="user.profilePicture" [src]="user.profilePicture" alt="Profile Picture" class="w-full h-full object-cover rounded-full">
+          </div>
+            <h2 class="text-xl font-bold mb-1">{{ user.fullName }}</h2>
+            <div class="w-full mb-2">
+                <div class="flex items-center bg-white rounded-lg px-4 py-3 shadow border border-gray-200 mb-2">
+                  <span class="mr-3 text-indigo-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.657 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  </span>
+                  <span class="font-semibold text-gray-700">Username:</span>
+                  <span class="ml-2 text-gray-600">{{ user.userName }}</span>
+                </div>
+            </div>
+            <div class="w-full mb-2">
+                <div class="flex items-center bg-white rounded-lg px-4 py-3 shadow border border-gray-200 mb-2">
+                  <span class="mr-3 text-green-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                  </span>
+                  <span class="font-semibold text-gray-700">Name:</span>
+                  <span class="ml-2 text-gray-600">{{ user.firstName }} {{ user.lastName }}</span>
+                </div>
+            </div>
+            <div class="w-full mb-2">
+                <div class="flex items-center bg-white rounded-lg px-4 py-3 shadow border border-gray-200 mb-2">
+                  <span class="mr-3 text-blue-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H8m8 0a4 4 0 10-8 0 4 4 0 008 0z" /></svg>
+                  </span>
+                  <span class="font-semibold text-gray-700">Email:</span>
+                  <span class="ml-2 text-gray-600">{{ user.email }}</span>
+                </div>
+            </div>
+            <div class="w-full mb-2">
+                <div class="flex items-center bg-white rounded-lg px-4 py-3 shadow border border-gray-200 mb-2">
+                  <span class="mr-3 text-pink-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h18M3 12h18M3 19h18" /></svg>
+                  </span>
+                  <span class="font-semibold text-gray-700">Phone Number:</span>
+                  <span class="ml-2 text-gray-600">{{ user.phoneNumber }}</span>
+                </div>
+            </div>
+        </div>
+        <button class="w-full py-2 mb-2 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors" (click)="editProfile()">Edit Profile</button>
+        <button class="w-full py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-colors" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</div>
